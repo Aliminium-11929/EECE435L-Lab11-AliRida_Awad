@@ -1,0 +1,22 @@
+Hello World 1.0
+EECE 435L Lab 11 | AliRida Awad
+
+Windows (x64)
+Open the MSI and follow the installer prompts. Open Command Prompt and run:
+
+  "%ProgramFiles%\Hello World AliRida Awad\helloworld.exe"
+
+Remove the application from Settings > Apps > Installed apps, or from
+Control Panel > Programs and Features.
+
+Debian Linux (amd64)
+Install and run from a terminal:
+
+  sudo dpkg -i ./helloworld_AliRida_Awad.deb
+  /usr/local/bin/helloworld
+
+Remove with sudo dpkg -r helloworld.
+
+Expected output on both systems:
+
+  Hello, World from AliRida_Awad!

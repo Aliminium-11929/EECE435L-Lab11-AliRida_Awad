@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Hello World - AliRida Awad" Language="1033"
+           Version="1.0.0" Manufacturer="AliRida Awad"
+           UpgradeCode="F5BA5D54-8AF1-474E-9A4A-A498382629F3">
+    <Package InstallerVersion="200" Compressed="yes"
+             InstallScope="perMachine" Description="EECE 435L Lab 11 console application"/>
+    <Media Id="1" Cabinet="helloworld.cab" EmbedCab="yes"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="Hello World AliRida Awad">
+          <Component Id="Program" Guid="81970321-04F0-4F7D-A355-E9CA9C6687C6" Win64="yes">
+            <File Id="HelloExe" Source="helloworld.exe" KeyPath="yes"/>
+          </Component>
+          <Directory Id="DOCDIR" Name="docs">
+            <Component Id="Readme" Guid="8B7F9A44-8176-4542-BE8E-ED44BDC47815" Win64="yes">
+              <File Id="ReadmeFile" Source="README.md" KeyPath="yes"/>
+            </Component>
+            <Component Id="UserGuide" Guid="CE4407E5-FC82-4F14-BA81-DBF65FCAE1DD" Win64="yes">
+              <File Id="UserGuideFile" Source="user_guide.txt" KeyPath="yes"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Complete" Title="Hello World" Level="1">
+      <ComponentRef Id="Program"/>
+      <ComponentRef Id="Readme"/>
+      <ComponentRef Id="UserGuide"/>
+    </Feature>
+  </Product>
+</Wix>
